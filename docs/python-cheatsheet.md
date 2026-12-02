@@ -815,6 +815,164 @@ Machine-to-machine communication: See "mqtt_pub.py" and "mqtt_sub.py" examples.
 SMS communication: See "twilio_example.py" example.
 
 
+## Web Frameworks (Flask / FastAPI)
+
+
+### Flask
+
+```python
+pip install flask
+```
+
+```python
+from flask import Flask, request, jsonify, render_template, abort
+
+app = Flask(__name__)                          # create app instance
+
+@app.route('/')                                # route decorator for basic GET
+def index():
+  return 'Hello, World!'
+
+@app.route('/users/<int:user_id>')             # typed URL path parameter
+def get_user(user_id):
+  return jsonify({'id': user_id})
+
+@app.route('/users', methods=['GET', 'POST'])  # route accepting multiple methods
+def users():
+  if request.method == 'POST':
+    data = request.get_json()                 # parse JSON request body
+    name = data.get('name')
+    if not name:
+      abort(400, description='name is required')
+    return jsonify({'created': name}), 201
+  return jsonify({'users': []})
+
+@app.route('/search')
+def search():
+  q = request.args.get('q', '')                # read ?q=... query string parameter
+  return jsonify({'query': q})
+
+@app.errorhandler(404)                         # custom error handler
+def not_found(e):
+  return jsonify({'error': 'not found'}), 404
+
+if __name__ == '__main__':
+  app.run(debug=True)                          # dev server; never use debug=True in production
+```
+
+Templates (Jinja2, from `templates/` folder) and static files (from `static/` folder):
+```python
+render_template('index.html', name=name)       # renders templates/index.html with context
+url_for('static', filename='style.css')         # builds URL to a static asset
+url_for('get_user', user_id=5)                  # builds URL for a route by function name
+```
+
+Blueprints (modularizing routes across files):
+```python
+from flask import Blueprint
+bp = Blueprint('users', __name__, url_prefix='/users')
+
+@bp.route('/')
+def list_users():
+  return jsonify([])
+
+app.register_blueprint(bp)
+```
+
+Request object essentials:
+```python
+request.args                                   # query string params (immutable dict-like)
+request.form                                   # form-encoded POST body
+request.get_json()                             # parsed JSON body
+request.headers.get('Authorization')           # read a header
+request.cookies.get('session_id')               # read a cookie
+```
+
+Run with the dev server (`python app.py`) or a production WSGI server:
+```bash
+pip install gunicorn
+gunicorn -w 4 app:app                          # 4 worker processes, app module, app variable
+```
+
+# more info: https://flask.palletsprojects.com/
+
+
+### FastAPI
+
+```python
+pip install fastapi uvicorn[standard]
+```
+
+```python
+from fastapi import FastAPI, HTTPException, Query
+from pydantic import BaseModel
+
+app = FastAPI()                                # create app instance
+
+class User(BaseModel):                         # request/response schema with validation
+  name: str
+  age: int | None = None
+
+@app.get('/')                                  # route decorator for basic GET
+def index():
+  return {'message': 'Hello, World!'}
+
+@app.get('/users/{user_id}')                   # typed URL path parameter, validated automatically
+def get_user(user_id: int):
+  return {'id': user_id}
+
+@app.get('/search')
+def search(q: str = Query('', max_length=50)): # typed/validated query string parameter
+  return {'query': q}
+
+@app.post('/users', status_code=201)
+def create_user(user: User):                   # body parsed and validated against the User model
+  if not user.name:
+    raise HTTPException(status_code=400, detail='name is required')
+  return {'created': user.name}
+
+@app.get('/items/{item_id}')
+async def get_item(item_id: int):              # async route; FastAPI supports both def and async def
+  return {'item_id': item_id}
+```
+
+Dependency injection (shared logic like auth, DB sessions):
+```python
+from fastapi import Depends
+
+def get_db():
+  db = DBSession()
+  try:
+    yield db
+  finally:
+    db.close()
+
+@app.get('/items')
+def list_items(db = Depends(get_db)):
+  return db.query(Item).all()
+```
+
+Response models (control what's serialized, hide internal fields):
+```python
+class UserOut(BaseModel):
+  name: str
+
+@app.post('/users', response_model=UserOut)
+def create_user(user: User):
+  return user                                  # extra fields on `user` are dropped from the response
+```
+
+Automatic interactive docs are generated at `/docs` (Swagger UI) and `/redoc` (ReDoc) with no extra code.
+
+Run with uvicorn (`app` here is the module `main.py`, `app` the FastAPI instance):
+```bash
+uvicorn main:app --reload                      # --reload for dev auto-restart
+uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4   # production-style run
+```
+
+# more info: https://fastapi.tiangolo.com/
+
+
 ## Media
 
 
