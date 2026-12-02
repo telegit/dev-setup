@@ -8,6 +8,7 @@ Personal developer cheat sheets, deployment guides, and project templates.
 - [Astro / Jinja](astro-jinja-cheatsheet.md) — templating reference
 - [Lua](lua-cheatsheet.md) — string formatting and pattern matching
 - [Linux CLI](ubuntu-cli-tips-and-recipes.md) — Ubuntu/Linux CLI tips and recipes for files, transfers, and services
+- [PostgreSQL](postgresql-cheat-sheet.md) — SQL patterns for reporting, reconciliation, and data quality checks
 
 ## Deployment Guides
 
