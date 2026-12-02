@@ -2109,6 +2109,86 @@ pyenv global (version number)
 
 
 
+## UV
+
+uv (by Astral) is a fast, single-tool replacement for pip, venv, pyenv, pipx, and pip-tools.
+
+### Installing uv
+
+```python
+curl -LsSf https://astral.sh/uv/install.sh | sh    # macOS/Linux
+brew install uv                                    # or via Homebrew
+```
+
+
+### Starting a new project
+
+```python
+uv init my_project          # creates my_project/ with pyproject.toml, .python-version, README
+cd my_project
+uv init --lib my_package    # init as an importable library instead of an app
+```
+
+
+### Managing dependencies
+
+```python
+uv add requests             # add a dependency, updates pyproject.toml and uv.lock
+uv add --dev pytest         # add a dev-only dependency
+uv remove requests          # remove a dependency
+uv sync                     # install/update the environment to match uv.lock exactly
+uv lock                     # re-resolve and update uv.lock without installing
+uv lock --upgrade           # upgrade all dependencies to latest allowed versions
+```
+
+
+### Running code
+
+```python
+uv run python script.py     # runs inside the project's venv, auto-creating/syncing it first
+uv run pytest                # runs an installed dev-dependency tool the same way
+uv run -- python -m http.server   # pass args through to the underlying command
+```
+
+
+### Virtual environments
+
+```python
+uv venv                      # create a .venv in the current directory
+uv venv --python 3.12        # create a .venv using a specific Python version
+source .venv/bin/activate    # activate as usual (macOS/Linux)
+```
+
+
+### Python version management
+
+```python
+uv python install 3.12       # download and install a Python version
+uv python list                # list available/installed versions
+uv python pin 3.12           # write .python-version, pins version for this project
+```
+
+
+### pip-compatible interface
+
+```python
+uv pip install requests      # drop-in replacement for pip install (faster resolver)
+uv pip compile requirements.in -o requirements.txt   # replacement for pip-compile
+uv pip sync requirements.txt # install exactly what's pinned, removing anything else
+```
+
+
+### Installing standalone CLI tools
+
+```python
+uv tool install ruff         # installs a tool globally in an isolated environment
+uvx ruff check .             # run a tool once without installing it (like pipx run)
+```
+
+
+# more info: https://docs.astral.sh/uv/
+
+
 
 ## Miscellaneous Other
 
