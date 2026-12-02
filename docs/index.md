@@ -6,6 +6,7 @@ Personal developer cheat sheets, deployment guides, and project templates.
 
 - [Python](python-cheatsheet.md) — data structures, functions, classes, regex, threading, file I/O, networking, SQLite, ML/AI, and more
 - [Astro / Jinja](astro-jinja-cheatsheet.md) — templating reference
+- [Lua](lua-cheatsheet.md) — string formatting and pattern matching
 
 ## Deployment Guides
 

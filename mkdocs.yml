@@ -44,6 +44,7 @@ nav:
   - Cheat Sheets:
     - Python: python-cheatsheet.md
     - Astro / Jinja: astro-jinja-cheatsheet.md
+    - Lua: lua-cheatsheet.md
   - Deployment Guides:
     - Netlify: netlify-deployment.md
     - noine.fm: noine-fm-deployment.md
