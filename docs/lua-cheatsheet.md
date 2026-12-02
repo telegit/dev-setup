@@ -47,7 +47,7 @@ string.format(formatString, ...)
 Width is a minimum, not a maximum. Precision for `%s` limits bytes, not Unicode characters. `%q` is for Lua literals, not JSON, SQL or shell escaping.
 
 ```lua
-local orgId = 534
+local orgId = 1001
 local fileName = string.format("ORG-%d_Report_%s.csv", orgId, os.date("%Y-%m-%d"))
 local duration = string.format("%.3f seconds", 1.23456) -- 1.235 seconds
 local percent = string.format("%.2f%%", 98.567) -- 98.57%
@@ -278,7 +278,7 @@ for value in ("a,b,c"):gmatch("[^,]+") do
    print(value)
 end
 
-for key, value in ("org=534;status=active"):gmatch("([%w_]+)=([^;]+)") do
+for key, value in ("org=1001;status=active"):gmatch("([%w_]+)=([^;]+)") do
    print(key, value)
 end
 ```
@@ -377,8 +377,8 @@ Parentheses ensure only the string is returned, not the additional replacement c
 ### Provider name cleanup
 
 ```lua
-local providerName = "Daniel Pio [726103]"
-local cleaned = trim(providerName:gsub("%b[]", "")) -- Daniel Pio
+local providerName = "Jane Smith [100045]"
+local cleaned = trim(providerName:gsub("%b[]", "")) -- Jane Smith
 ```
 
 This removes all balanced bracketed segments; narrow the rule if brackets may contain meaningful name information.
@@ -457,7 +457,7 @@ Encode each raw segment separately, preserving path separators between segments.
 2. Validate the shape of `2026-12-02`.
 3. Extract the filename from `/data/reports/report.csv`.
 4. Replace consecutive whitespace with one space.
-5. Capture both fields from `ORG=534`.
+5. Capture both fields from `ORG=1001`.
 
 Answers:
 
@@ -466,7 +466,7 @@ Answers:
 ("2026-12-02"):match("^%d%d%d%d%-%d%d%-%d%d$")
 ("/data/reports/report.csv"):match("([^/]+)$")
 ("a   b"):gsub("%s+", " ")
-("ORG=534"):match("^(%a+)=(%d+)$")
+("ORG=1001"):match("^(%a+)=(%d+)$")
 ```
 
 ## 10. Version compatibility
