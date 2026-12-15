@@ -1,0 +1,2757 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Personal developer cheat sheets, deployment guides, and project templates">
+      
+      
+      
+        <link rel="canonical" href="https://telegit.github.io/dev-setup/lua-cheatsheet/">
+      
+      
+        <link rel="prev" href="../astro-jinja-cheatsheet/">
+      
+      
+        <link rel="next" href="../ubuntu-cli-tips-and-recipes/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Lua - Dev Reference</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#lua-string-formatting-pattern-matching" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Dev Reference" class="md-header__button md-logo" aria-label="Dev Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Dev Reference
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Lua
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="purple"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../python-cheatsheet/" class="md-tabs__link">
+          
+  
+  
+  Cheat Sheets
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../netlify-deployment/" class="md-tabs__link">
+          
+  
+  
+  Deployment Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../small-biz-astro-template/" class="md-tabs__link">
+          
+  
+  
+  Project Templates
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../python-project-generator/" class="md-tabs__link">
+          
+  
+  
+  Local Environment Setup
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Dev Reference" class="md-nav__button md-logo" aria-label="Dev Reference" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Dev Reference
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheat Sheets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheat Sheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../astro-jinja-cheatsheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Astro / Jinja
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lua
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Lua
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-string-formatting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. String formatting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nil-handling-and-concatenation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Nil handling and concatenation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Nil handling and concatenation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-path-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional path components
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-string-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. String operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-literals-and-escapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Literals and escapes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-date-formatting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Date formatting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pattern-matching-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pattern matching cheat sheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Pattern matching cheat sheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#character-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Character classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantifiers-captures-and-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantifiers, captures and anchors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#magic-characters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magic characters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pattern-matching-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pattern matching tutorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pattern matching tutorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lesson-1-find-versus-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 1 — Find versus match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-2-read-a-pattern-from-left-to-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 2 — Read a pattern from left to right
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-3-multiple-captures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 3 — Multiple captures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-4-greedy-versus-minimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 4 — Greedy versus minimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-5-iterate-through-matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 5 — Iterate through matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-6-substitute-with-gsub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 6 — Substitute with gsub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-7-boundaries-balanced-pairs-and-backreferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 7 — Boundaries, balanced pairs and backreferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-8-dynamic-literal-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 8 — Dynamic literal input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-substitution-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick substitution recipes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-regex-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Regex comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-integration-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Integration recipes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Integration recipes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nil-safe-trim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nil-safe trim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provider-name-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider name cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phone-normalization-and-mrn-preservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phone normalization and MRN preservation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-status-filenames-and-s3-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP status, filenames and S3 keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remove-utf-8-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remove UTF-8 BOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escape-a-csv-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escape a CSV field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-encode-a-path-segment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL encode a path segment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practice-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice exercises
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-version-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Version compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-best-practices-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Best practices and references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ubuntu-cli-tips-and-recipes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Linux CLI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../postgresql-cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PostgreSQL
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Deployment Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Deployment Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../netlify-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Netlify
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../noine-fm-deployment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    noine.fm
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Project Templates
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Project Templates
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../small-biz-astro-template/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Small Biz Astro
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Local Environment Setup
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Local Environment Setup
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../python-project-generator/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Python Project Generator
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../dotfiles-setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dotfiles Setup
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../night-owl-theme/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Night Owl Theme
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-string-formatting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. String formatting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-nil-handling-and-concatenation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Nil handling and concatenation
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Nil handling and concatenation">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#optional-path-components" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Optional path components
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-string-operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. String operations
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-literals-and-escapes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Literals and escapes
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-date-formatting" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Date formatting
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-pattern-matching-cheat-sheet" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Pattern matching cheat sheet
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Pattern matching cheat sheet">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#character-classes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Character classes
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quantifiers-captures-and-anchors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quantifiers, captures and anchors
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#magic-characters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Magic characters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-pattern-matching-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Pattern matching tutorial
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Pattern matching tutorial">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lesson-1-find-versus-match" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 1 — Find versus match
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-2-read-a-pattern-from-left-to-right" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 2 — Read a pattern from left to right
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-3-multiple-captures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 3 — Multiple captures
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-4-greedy-versus-minimal" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 4 — Greedy versus minimal
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-5-iterate-through-matches" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 5 — Iterate through matches
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-6-substitute-with-gsub" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 6 — Substitute with gsub
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-7-boundaries-balanced-pairs-and-backreferences" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 7 — Boundaries, balanced pairs and backreferences
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#lesson-8-dynamic-literal-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lesson 8 — Dynamic literal input
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#quick-substitution-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Quick substitution recipes
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-regex-comparison" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Regex comparison
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-integration-recipes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Integration recipes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Integration recipes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nil-safe-trim" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nil-safe trim
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#provider-name-cleanup" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Provider name cleanup
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#phone-normalization-and-mrn-preservation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Phone normalization and MRN preservation
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#http-status-filenames-and-s3-keys" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP status, filenames and S3 keys
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#logging" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Logging
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#remove-utf-8-bom" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Remove UTF-8 BOM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#escape-a-csv-field" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Escape a CSV field
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#url-encode-a-path-segment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URL encode a path segment
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#practice-exercises" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Practice exercises
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#10-version-compatibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10. Version compatibility
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-best-practices-and-references" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Best practices and references
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="lua-string-formatting-pattern-matching">Lua String Formatting &amp; Pattern Matching<a class="headerlink" href="#lua-string-formatting-pattern-matching" title="Permanent link">&para;</a></h1>
+<p>A practical reference and tutorial for Lua 5.1–5.4, with Lua 5.1-compatible examples for Iguana integration development.</p>
+<h2 id="contents">Contents<a class="headerlink" href="#contents" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="#1-string-formatting">String formatting</a></li>
+<li><a href="#2-nil-handling-and-concatenation">Nil handling and concatenation</a></li>
+<li><a href="#3-string-operations">String operations</a></li>
+<li><a href="#4-literals-and-escapes">Literals and escapes</a></li>
+<li><a href="#5-date-formatting">Date formatting</a></li>
+<li><a href="#6-pattern-matching-cheat-sheet">Pattern matching cheat sheet</a></li>
+<li><a href="#7-pattern-matching-tutorial">Pattern matching tutorial</a></li>
+<li><a href="#8-regex-comparison">Regex comparison</a></li>
+<li><a href="#9-integration-recipes">Integration recipes</a></li>
+<li><a href="#10-version-compatibility">Version compatibility</a></li>
+<li><a href="#11-best-practices-and-references">Best practices and references</a></li>
+</ul>
+<h2 id="1-string-formatting">1. String formatting<a class="headerlink" href="#1-string-formatting" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nb">string.format</span><span class="p">(</span><span class="nv">formatString</span><span class="p">,</span><span class="w"> </span><span class="p">...)</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Purpose</th>
+<th>Input</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%s</code></td>
+<td>String</td>
+<td><code>"hello"</code></td>
+<td><code>hello</code></td>
+</tr>
+<tr>
+<td><code>%d</code>, <code>%i</code></td>
+<td>Signed integer</td>
+<td><code>123</code></td>
+<td><code>123</code></td>
+</tr>
+<tr>
+<td><code>%u</code></td>
+<td>Unsigned integer</td>
+<td><code>123</code></td>
+<td><code>123</code></td>
+</tr>
+<tr>
+<td><code>%f</code></td>
+<td>Fixed-point</td>
+<td><code>3.14</code></td>
+<td><code>3.140000</code></td>
+</tr>
+<tr>
+<td><code>%.2f</code></td>
+<td>Two decimals</td>
+<td><code>3.14159</code></td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>%05d</code></td>
+<td>Zero padding</td>
+<td><code>42</code></td>
+<td><code>00042</code></td>
+</tr>
+<tr>
+<td><code>%10s</code></td>
+<td>Right alignment</td>
+<td><code>"cat"</code></td>
+<td><code>cat</code></td>
+</tr>
+<tr>
+<td><code>%-10s</code></td>
+<td>Left alignment</td>
+<td><code>"cat"</code></td>
+<td><code>cat</code></td>
+</tr>
+<tr>
+<td><code>%.3s</code></td>
+<td>Limit string bytes</td>
+<td><code>"hello"</code></td>
+<td><code>hel</code></td>
+</tr>
+<tr>
+<td><code>%+d</code></td>
+<td>Explicit sign</td>
+<td><code>42</code></td>
+<td><code>+42</code></td>
+</tr>
+<tr>
+<td><code>% d</code></td>
+<td>Space for positive sign</td>
+<td><code>42</code></td>
+<td><code>42</code></td>
+</tr>
+<tr>
+<td><code>%q</code></td>
+<td>Quoted Lua literal</td>
+<td><code>"hello"</code></td>
+<td><code>"hello"</code></td>
+</tr>
+<tr>
+<td><code>%x</code>, <code>%X</code></td>
+<td>Hexadecimal</td>
+<td><code>255</code></td>
+<td><code>ff</code>, <code>FF</code></td>
+</tr>
+<tr>
+<td><code>%#x</code></td>
+<td>Hex with prefix</td>
+<td><code>255</code></td>
+<td><code>0xff</code></td>
+</tr>
+<tr>
+<td><code>%o</code></td>
+<td>Octal</td>
+<td><code>8</code></td>
+<td><code>10</code></td>
+</tr>
+<tr>
+<td><code>%e</code></td>
+<td>Scientific notation</td>
+<td><code>1500</code></td>
+<td><code>1.500000e+03</code></td>
+</tr>
+<tr>
+<td><code>%g</code></td>
+<td>Compact number</td>
+<td><code>3.14</code></td>
+<td><code>3.14</code></td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>Byte to character</td>
+<td><code>65</code></td>
+<td><code>A</code></td>
+</tr>
+<tr>
+<td><code>%%</code></td>
+<td>Literal percent</td>
+<td>—</td>
+<td><code>%</code></td>
+</tr>
+</tbody>
+</table>
+<p>Width is a minimum, not a maximum. Precision for <code>%s</code> limits bytes, not Unicode characters. <code>%q</code> is for Lua literals, not JSON, SQL or shell escaping.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">orgId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1001</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"ORG-%d_Report_%s.csv"</span><span class="p">,</span><span class="w"> </span><span class="nv">orgId</span><span class="p">,</span><span class="w"> </span><span class="nb">os.date</span><span class="p">(</span><span class="s2">"%Y-%m-%d"</span><span class="p">))</span>
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"%.3f seconds"</span><span class="p">,</span><span class="w"> </span><span class="mf">1.23456</span><span class="p">)</span><span class="w"> </span><span class="c1">-- 1.235 seconds</span>
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">percent</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"%.2f%%"</span><span class="p">,</span><span class="w"> </span><span class="mf">98.567</span><span class="p">)</span><span class="w"> </span><span class="c1">-- 98.57%</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"%-15s %8d %10.2f"</span><span class="p">,</span><span class="w"> </span><span class="s2">"Records"</span><span class="p">,</span><span class="w"> </span><span class="mi">42</span><span class="p">,</span><span class="w"> </span><span class="mf">123.45</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="2-nil-handling-and-concatenation">2. Nil handling and concatenation<a class="headerlink" href="#2-nil-handling-and-concatenation" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Expression</th>
+<th>Lua 5.1 result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"ID: " .. 123</code></td>
+<td><code>ID: 123</code></td>
+</tr>
+<tr>
+<td><code>"ID: " .. nil</code></td>
+<td>Error</td>
+</tr>
+<tr>
+<td><code>string.format("%s", nil)</code></td>
+<td>Error</td>
+</tr>
+<tr>
+<td><code>string.format("%s", tostring(nil))</code></td>
+<td><code>nil</code> (string)</td>
+</tr>
+<tr>
+<td><code>string.format("%s", value or "")</code></td>
+<td>Empty if nil or false; otherwise value must be string/number</td>
+</tr>
+<tr>
+<td><code>string.format("%d", nil)</code></td>
+<td>Error</td>
+</tr>
+<tr>
+<td><code>string.format("%d", tonumber(value) or 0)</code></td>
+<td>Zero if conversion fails</td>
+</tr>
+</tbody>
+</table>
+<p><code>string.format</code> is not inherently nil-safe. Use explicit defaults only where semantically appropriate. <code>or</code> also replaces false; zero and empty strings are truthy in Lua.</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">asString</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">   </span><span class="kr">if</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="kr">end</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="kr">end</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">msg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"ORG=%s | DS=%s"</span><span class="p">,</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">),</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="p">))</span>
+</code></pre></div>
+<h3 id="optional-path-components">Optional path components<a class="headerlink" href="#optional-path-components" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="nb">assert</span><span class="p">(</span><span class="nv">orgId</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">)</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="s2">"orgId is required"</span><span class="p">)</span>
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">parts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="s2">"/data/reports"</span><span class="p">,</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">)}</span>
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="kr">if</span><span class="w"> </span><span class="nv">practiceId</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">practiceId</span><span class="p">)</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">   </span><span class="nv">parts</span><span class="p">[</span><span class="o">#</span><span class="nv">parts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">practiceId</span><span class="p">)</span>
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="kr">end</span>
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="kr">if</span><span class="w"> </span><span class="nv">dataSourceId</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="p">)</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">   </span><span class="nv">parts</span><span class="p">[</span><span class="o">#</span><span class="nv">parts</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="p">)</span>
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="kr">end</span>
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="kd">local</span><span class="w"> </span><span class="nv">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">table.concat</span><span class="p">(</span><span class="nv">parts</span><span class="p">,</span><span class="w"> </span><span class="s2">"/"</span><span class="p">)</span>
+</code></pre></div>
+<p>Use a dense array for <code>table.concat</code>; do not insert nil holes. Validate path components separately if they originate from untrusted input.</p>
+<h2 id="3-string-operations">3. String operations<a class="headerlink" href="#3-string-operations" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#s</code>, <code>s:len()</code></td>
+<td>Byte length</td>
+</tr>
+<tr>
+<td><code>s:sub(i,j)</code></td>
+<td>Inclusive substring, 1-based</td>
+</tr>
+<tr>
+<td><code>s:upper()</code>, <code>s:lower()</code></td>
+<td>Case conversion</td>
+</tr>
+<tr>
+<td><code>s:find(p, init, plain)</code></td>
+<td>Match positions and captures</td>
+</tr>
+<tr>
+<td><code>s:match(p, init)</code></td>
+<td>Match or captures</td>
+</tr>
+<tr>
+<td><code>s:gmatch(p)</code></td>
+<td>Iterator over matches</td>
+</tr>
+<tr>
+<td><code>s:gsub(p, r, n)</code></td>
+<td>Substitute; returns string and count</td>
+</tr>
+<tr>
+<td><code>s:reverse()</code></td>
+<td>Reverse bytes</td>
+</tr>
+<tr>
+<td><code>s:rep(n)</code></td>
+<td>Repeat string</td>
+</tr>
+<tr>
+<td><code>s:byte(i,j)</code></td>
+<td>Numeric byte values</td>
+</tr>
+<tr>
+<td><code>string.char(...)</code></td>
+<td>Build string from bytes</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"ABCDEFGHIJ"</span>
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nv">s</span><span class="p">:</span><span class="nf">sub</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w">  </span><span class="c1">-- ABC</span>
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="nv">s</span><span class="p">:</span><span class="nf">sub</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="w">     </span><span class="c1">-- DEFGHIJ</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="nv">s</span><span class="p">:</span><span class="nf">sub</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">)</span><span class="w">    </span><span class="c1">-- HIJ</span>
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="nv">s</span><span class="p">:</span><span class="nf">sub</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="o">-</span><span class="mi">2</span><span class="p">)</span><span class="w">  </span><span class="c1">-- ABCDEFGHI</span>
+</code></pre></div>
+<p>Strings are byte sequences. UTF-8 characters may occupy multiple bytes; slicing or reversing can corrupt them. Case conversion is not Unicode-aware.</p>
+<h2 id="4-literals-and-escapes">4. Literals and escapes<a class="headerlink" href="#4-literals-and-escapes" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">a</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Hello"</span>
+<a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'It</span><span class="se">\'</span><span class="s1">s OK'</span>
+<a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[[Multiple lines</span>
+<a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="s">No escape processing]]</span>
+<a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">d</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">[=[Contains [[brackets]]]=]</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Escape</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\n</code></td>
+<td>Newline</td>
+</tr>
+<tr>
+<td><code>\r</code></td>
+<td>Carriage return</td>
+</tr>
+<tr>
+<td><code>\t</code></td>
+<td>Tab</td>
+</tr>
+<tr>
+<td><code>\\</code></td>
+<td>Backslash</td>
+</tr>
+<tr>
+<td><code>\"</code>, <code>\'</code></td>
+<td>Quotes</td>
+</tr>
+<tr>
+<td><code>\0</code></td>
+<td>NUL byte</td>
+</tr>
+<tr>
+<td><code>\ddd</code></td>
+<td>Decimal byte (up to three digits)</td>
+</tr>
+<tr>
+<td><code>\b</code>, <code>\f</code>, <code>\v</code>, <code>\a</code></td>
+<td>Backspace, form feed, vertical tab, bell</td>
+</tr>
+</tbody>
+</table>
+<p>Lua string escapes use backslash; Lua pattern escapes use <code>%</code>. Long-bracket literals do not process backslash escapes.</p>
+<h2 id="5-date-formatting">5. Date formatting<a class="headerlink" href="#5-date-formatting" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nb">os.date</span><span class="p">(</span><span class="s2">"%Y-%m-%d"</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">os.date</span><span class="p">(</span><span class="s2">"%Y-%m-%d %H:%M:%S"</span><span class="p">)</span>
+<a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="nb">os.date</span><span class="p">(</span><span class="s2">"!%Y-%m-%dT%H:%M:%SZ"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- UTC ISO 8601</span>
+</code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>%Y</code>, <code>%y</code></td>
+<td>Year</td>
+<td>2026, 26</td>
+</tr>
+<tr>
+<td><code>%m</code>, <code>%d</code></td>
+<td>Month, day</td>
+<td>12, 02</td>
+</tr>
+<tr>
+<td><code>%H</code>, <code>%I</code></td>
+<td>24-hour, 12-hour</td>
+<td>13, 01</td>
+</tr>
+<tr>
+<td><code>%M</code>, <code>%S</code></td>
+<td>Minute, second</td>
+<td>30, 00</td>
+</tr>
+<tr>
+<td><code>%p</code></td>
+<td>AM/PM</td>
+<td>PM</td>
+</tr>
+<tr>
+<td><code>%A</code>, <code>%B</code></td>
+<td>Weekday, month name</td>
+<td>Wednesday, December</td>
+</tr>
+<tr>
+<td><code>%j</code></td>
+<td>Day of year</td>
+<td>336</td>
+</tr>
+<tr>
+<td><code>!</code> prefix</td>
+<td>UTC</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p>Without <code>!</code>, <code>os.date</code> uses the runtime's local timezone, which may differ from your workstation.</p>
+<h2 id="6-pattern-matching-cheat-sheet">6. Pattern matching cheat sheet<a class="headerlink" href="#6-pattern-matching-cheat-sheet" title="Permanent link">&para;</a></h2>
+<h3 id="character-classes">Character classes<a class="headerlink" href="#character-classes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Matches</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.</code></td>
+<td>Any byte, including newline</td>
+</tr>
+<tr>
+<td><code>%a</code></td>
+<td>Letter</td>
+</tr>
+<tr>
+<td><code>%d</code></td>
+<td>Digit</td>
+</tr>
+<tr>
+<td><code>%w</code></td>
+<td>Alphanumeric (not underscore)</td>
+</tr>
+<tr>
+<td><code>%s</code></td>
+<td>Whitespace</td>
+</tr>
+<tr>
+<td><code>%p</code></td>
+<td>Punctuation</td>
+</tr>
+<tr>
+<td><code>%l</code>, <code>%u</code></td>
+<td>Lowercase, uppercase</td>
+</tr>
+<tr>
+<td><code>%x</code></td>
+<td>Hex digit</td>
+</tr>
+<tr>
+<td><code>%c</code></td>
+<td>Control character</td>
+</tr>
+<tr>
+<td><code>%z</code></td>
+<td>NUL byte</td>
+</tr>
+<tr>
+<td><code>%g</code></td>
+<td>Printable non-space (5.2+)</td>
+</tr>
+<tr>
+<td><code>%D</code>, <code>%S</code>, <code>%W</code></td>
+<td>Inverse classes</td>
+</tr>
+<tr>
+<td><code>[abc]</code></td>
+<td>Any listed byte</td>
+</tr>
+<tr>
+<td><code>[^abc]</code></td>
+<td>Any byte not listed</td>
+</tr>
+<tr>
+<td><code>[A-Z0-9_]</code></td>
+<td>Explicit ranges and underscore</td>
+</tr>
+</tbody>
+</table>
+<p>Character classes can depend on locale. Use explicit ASCII ranges when the data format requires them.</p>
+<h3 id="quantifiers-captures-and-anchors">Quantifiers, captures and anchors<a class="headerlink" href="#quantifiers-captures-and-anchors" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>+</code></td>
+<td>One or more, greedy</td>
+</tr>
+<tr>
+<td><code>*</code></td>
+<td>Zero or more, greedy</td>
+</tr>
+<tr>
+<td><code>-</code></td>
+<td>Zero or more, minimal</td>
+</tr>
+<tr>
+<td><code>?</code></td>
+<td>Zero or one</td>
+</tr>
+<tr>
+<td><code>^</code>, <code>$</code></td>
+<td>Start, end of string</td>
+</tr>
+<tr>
+<td><code>(pattern)</code></td>
+<td>Capture substring</td>
+</tr>
+<tr>
+<td><code>()</code></td>
+<td>Capture current byte position</td>
+</tr>
+<tr>
+<td><code>%1</code> ... <code>%9</code></td>
+<td>Match previously captured substring</td>
+</tr>
+<tr>
+<td><code>%b()</code></td>
+<td>Balanced parentheses</td>
+</tr>
+<tr>
+<td><code>%b[]</code></td>
+<td>Balanced square brackets</td>
+</tr>
+<tr>
+<td><code>%f[set]</code></td>
+<td>Frontier into a character set (documented in 5.2+, available in standard 5.1)</td>
+</tr>
+</tbody>
+</table>
+<p>Quantifiers apply to individual character classes, not parenthesized groups. Lua has no regex alternation or general lookaround.</p>
+<h3 id="magic-characters">Magic characters<a class="headerlink" href="#magic-characters" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>^ $ ( ) % . [ ] * + - ?
+</code></pre></div>
+<p>Escape with <code>%</code>: <code>%.</code> literal dot, <code>%[</code> literal opening bracket, <code>%%</code> literal percent, <code>%-</code> literal hyphen.</p>
+<h2 id="7-pattern-matching-tutorial">7. Pattern matching tutorial<a class="headerlink" href="#7-pattern-matching-tutorial" title="Permanent link">&para;</a></h2>
+<h3 id="lesson-1-find-versus-match">Lesson 1 — Find versus match<a class="headerlink" href="#lesson-1-find-versus-match" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"MRN:123456"</span>
+<a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">i</span><span class="p">,</span><span class="w"> </span><span class="nv">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">find</span><span class="p">(</span><span class="s2">"%d+"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- 5, 10</span>
+<a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">mrn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">match</span><span class="p">(</span><span class="s2">"%d+"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "123456"</span>
+<a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">missing</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">match</span><span class="p">(</span><span class="s2">"XYZ"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- nil</span>
+</code></pre></div>
+<p>For a literal search, bypass patterns entirely:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"report.csv"</span><span class="p">):</span><span class="nf">find</span><span class="p">(</span><span class="s2">".csv"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="c1">-- 7</span>
+</code></pre></div>
+<h3 id="lesson-2-read-a-pattern-from-left-to-right">Lesson 2 — Read a pattern from left to right<a class="headerlink" href="#lesson-2-read-a-pattern-from-left-to-right" title="Permanent link">&para;</a></h3>
+<p>Pattern: <code>^MRN:%s*(%d+)$</code></p>
+<table>
+<thead>
+<tr>
+<th>Piece</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>^</code></td>
+<td>Start of string</td>
+</tr>
+<tr>
+<td><code>MRN:</code></td>
+<td>Literal prefix</td>
+</tr>
+<tr>
+<td><code>%s*</code></td>
+<td>Optional whitespace</td>
+</tr>
+<tr>
+<td><code>(%d+)</code></td>
+<td>Capture one or more digits</td>
+</tr>
+<tr>
+<td><code>$</code></td>
+<td>End of string</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="p">(</span><span class="s2">"MRN: 00123"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^MRN:%s*(%d+)$"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "00123"</span>
+<a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="p">(</span><span class="s2">"MRN: 00123X"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^MRN:%s*(%d+)$"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- nil</span>
+</code></pre></div>
+<p>Anchors turn a substring search into a full-string shape check. Preserve identifiers as strings.</p>
+<h3 id="lesson-3-multiple-captures">Lesson 3 — Multiple captures<a class="headerlink" href="#lesson-3-multiple-captures" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">year</span><span class="p">,</span><span class="w"> </span><span class="nv">month</span><span class="p">,</span><span class="w"> </span><span class="nv">day</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"2026-12-02"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^(%d%d%d%d)%-(%d%d)%-(%d%d)$"</span><span class="p">)</span>
+<a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="c1">-- "2026", "12", "02"</span>
+<a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">last</span><span class="p">,</span><span class="w"> </span><span class="nv">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"Doe, John"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^([^,]+),%s*(.+)$"</span><span class="p">)</span>
+<a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="c1">-- "Doe", "John"</span>
+</code></pre></div>
+<p>The date pattern validates shape only, not calendar validity.</p>
+<h3 id="lesson-4-greedy-versus-minimal">Lesson 4 — Greedy versus minimal<a class="headerlink" href="#lesson-4-greedy-versus-minimal" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"[one] [two]"</span>
+<a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="nv">s</span><span class="p">:</span><span class="nf">match</span><span class="p">(</span><span class="s2">"%[.*%]"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "[one] [two]"</span>
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="nv">s</span><span class="p">:</span><span class="nf">match</span><span class="p">(</span><span class="s2">"%[.-%]"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "[one]"</span>
+<a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nv">s</span><span class="p">:</span><span class="nf">match</span><span class="p">(</span><span class="s2">"%[[^%]]*%]"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "[one]"</span>
+</code></pre></div>
+<p><code>.*</code> consumes as much as possible; <code>.-</code> consumes as little as needed. A negated class is often clearer when a delimiter is known.</p>
+<h3 id="lesson-5-iterate-through-matches">Lesson 5 — Iterate through matches<a class="headerlink" href="#lesson-5-iterate-through-matches" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kr">for</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="p">(</span><span class="s2">"a,b,c"</span><span class="p">):</span><span class="nf">gmatch</span><span class="p">(</span><span class="s2">"[^,]+"</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
+<a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">   </span><span class="nb">print</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="kr">end</span>
+<a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+<a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="kr">for</span><span class="w"> </span><span class="nv">key</span><span class="p">,</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="p">(</span><span class="s2">"org=1001;status=active"</span><span class="p">):</span><span class="nf">gmatch</span><span class="p">(</span><span class="s2">"([%w_]+)=([^;]+)"</span><span class="p">)</span><span class="w"> </span><span class="kr">do</span>
+<a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a><span class="w">   </span><span class="nb">print</span><span class="p">(</span><span class="nv">key</span><span class="p">,</span><span class="w"> </span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a><span class="kr">end</span>
+</code></pre></div>
+<p>The comma example skips empty fields and does not parse quoted CSV. Use a proper CSV parser for production files.</p>
+<h3 id="lesson-6-substitute-with-gsub">Lesson 6 — Substitute with gsub<a class="headerlink" href="#lesson-6-substitute-with-gsub" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">result</span><span class="p">,</span><span class="w"> </span><span class="nv">count</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"abc123"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%d"</span><span class="p">,</span><span class="w"> </span><span class="s2">"#"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "abc###", 3</span>
+<a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"Doe, John"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"^(.-),%s*(.+)$"</span><span class="p">,</span><span class="w"> </span><span class="s2">"%2 %1"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "John Doe"</span>
+<a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">firstOnly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"a-a-a"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span><span class="w"> </span><span class="s2">"b"</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "b-a-a"</span>
+<a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">doubled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"x=2;y=5"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%d+"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">n</span><span class="p">)</span>
+<a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nb">tonumber</span><span class="p">(</span><span class="nv">n</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="kr">end</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "x=4;y=10"</span>
+<a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">translated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"en es fr"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%w+"</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="nv">en</span><span class="o">=</span><span class="s2">"Hello"</span><span class="p">,</span><span class="w"> </span><span class="nv">es</span><span class="o">=</span><span class="s2">"Hola"</span><span class="p">})</span>
+<a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1">-- "Hello Hola fr"</span>
+</code></pre></div>
+<p>Replacement strings use <code>%1</code> for capture 1, <code>%0</code> for the entire match, and <code>%%</code> for literal percent. A replacement function returning nil or false keeps the original match.</p>
+<h3 id="lesson-7-boundaries-balanced-pairs-and-backreferences">Lesson 7 — Boundaries, balanced pairs and backreferences<a class="headerlink" href="#lesson-7-boundaries-balanced-pairs-and-backreferences" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cat scatter cat"</span>
+<a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%f[%w]cat%f[%W]"</span><span class="p">,</span><span class="w"> </span><span class="s2">"dog"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "dog scatter dog"</span>
+<a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="kd">local</span><span class="w"> </span><span class="nv">nested</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"x(a(b)c)y"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"%b()"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "(a(b)c)"</span>
+<a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">repeated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"abc-abc"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^(%a+)%-%1$"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- "abc"</span>
+<a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">pos</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"abc123"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"()%d+"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- 4</span>
+</code></pre></div>
+<p>Frontiers match a position without consuming a byte. Balanced patterns handle nested delimiters, but are not full parsers for quoted or escaped syntax.</p>
+<h3 id="lesson-8-dynamic-literal-input">Lesson 8 — Dynamic literal input<a class="headerlink" href="#lesson-8-dynamic-literal-input" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">escapePattern</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span>
+<a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="p">(</span><span class="nv">s</span><span class="p">:</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"([%(%)%.%%%+%-%*%?%[%]%^%$])"</span><span class="p">,</span><span class="w"> </span><span class="s2">"%%%1"</span><span class="p">))</span>
+<a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="kr">end</span>
+<a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">needle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"file[1].csv"</span>
+<a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="kd">local</span><span class="w"> </span><span class="nv">found</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"prefix file[1].csv"</span><span class="p">):</span><span class="nf">find</span><span class="p">(</span><span class="nv">needle</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="kc">true</span><span class="p">)</span>
+<a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">replaced</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"file[1].csv"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="nf">escapePattern</span><span class="p">(</span><span class="nv">needle</span><span class="p">),</span><span class="w"> </span><span class="kr">function</span><span class="p">()</span>
+<a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="s2">"100% complete"</span>
+<a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="kr">end</span><span class="p">)</span>
+</code></pre></div>
+<p>A replacement function avoids interpreting percent characters in replacement data.</p>
+<h3 id="quick-substitution-recipes">Quick substitution recipes<a class="headerlink" href="#quick-substitution-recipes" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Expression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Remove digits</td>
+<td><code>s:gsub("%d", "")</code></td>
+</tr>
+<tr>
+<td>Keep digits</td>
+<td><code>s:gsub("%D", "")</code></td>
+</tr>
+<tr>
+<td>Remove letters</td>
+<td><code>s:gsub("%a", "")</code></td>
+</tr>
+<tr>
+<td>Remove punctuation</td>
+<td><code>s:gsub("%p", "")</code></td>
+</tr>
+<tr>
+<td>Remove whitespace</td>
+<td><code>s:gsub("%s", "")</code></td>
+</tr>
+<tr>
+<td>Collapse whitespace</td>
+<td><code>s:gsub("%s+", " ")</code></td>
+</tr>
+<tr>
+<td>Remove CR/LF</td>
+<td><code>s:gsub("[\r\n]", "")</code></td>
+</tr>
+<tr>
+<td>Remove balanced brackets</td>
+<td><code>s:gsub("%b[]", "")</code></td>
+</tr>
+<tr>
+<td>Remove balanced parentheses</td>
+<td><code>s:gsub("%b()", "")</code></td>
+</tr>
+<tr>
+<td>Trim both ends</td>
+<td><code>s:gsub("^%s+", ""):gsub("%s+$", "")</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-regex-comparison">8. Regex comparison<a class="headerlink" href="#8-regex-comparison" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Regex (PCRE-style)</th>
+<th>Lua pattern</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\d+</code></td>
+<td><code>%d+</code></td>
+<td>Digits</td>
+</tr>
+<tr>
+<td><code>\s*</code></td>
+<td><code>%s*</code></td>
+<td>Whitespace</td>
+</tr>
+<tr>
+<td><code>\w+</code></td>
+<td><code>[%w_]+</code></td>
+<td>Include underscore explicitly</td>
+</tr>
+<tr>
+<td><code>.*?</code></td>
+<td><code>.-</code></td>
+<td>Minimal repetition</td>
+</tr>
+<tr>
+<td><code>\.</code></td>
+<td><code>%.</code></td>
+<td>Literal dot</td>
+</tr>
+<tr>
+<td><code>\d{4}</code></td>
+<td><code>%d%d%d%d</code></td>
+<td>No counted repetition</td>
+</tr>
+<tr>
+<td><code>(abc)</code></td>
+<td><code>(abc)</code></td>
+<td>Capture</td>
+</tr>
+<tr>
+<td><code>\1</code></td>
+<td><code>%1</code></td>
+<td>Backreference</td>
+</tr>
+<tr>
+<td><code>\bcat\b</code></td>
+<td><code>%f[%w_]cat%f[^%w_]</code></td>
+<td>Word boundary approximation</td>
+</tr>
+<tr>
+<td><code>cat\|dog</code> (alternation operator)</td>
+<td>Separate matches</td>
+<td>No alternation</td>
+</tr>
+<tr>
+<td><code>(ab)+</code></td>
+<td>No direct equivalent</td>
+<td>Group repetition unsupported</td>
+</tr>
+<tr>
+<td>Lookahead/lookbehind</td>
+<td>No general equivalent</td>
+<td>Use Lua logic or frontier patterns</td>
+</tr>
+</tbody>
+</table>
+<p>Unlike typical regex defaults, Lua <code>.</code> matches newlines. Lua anchors apply to the whole string, not individual lines.</p>
+<h2 id="9-integration-recipes">9. Integration recipes<a class="headerlink" href="#9-integration-recipes" title="Permanent link">&para;</a></h2>
+<h3 id="nil-safe-trim">Nil-safe trim<a class="headerlink" href="#nil-safe-trim" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">trim</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">   </span><span class="kr">if</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="kr">then</span><span class="w"> </span><span class="kr">return</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="kr">end</span>
+<a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="p">(</span><span class="nb">tostring</span><span class="p">(</span><span class="nv">value</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"^%s+"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%s+$"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">))</span>
+<a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="kr">end</span>
+</code></pre></div>
+<p>Parentheses ensure only the string is returned, not the additional replacement count.</p>
+<h3 id="provider-name-cleanup">Provider name cleanup<a class="headerlink" href="#provider-name-cleanup" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">providerName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Jane Smith [100045]"</span>
+<a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">cleaned</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">trim</span><span class="p">(</span><span class="nv">providerName</span><span class="p">:</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%b[]"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">))</span><span class="w"> </span><span class="c1">-- Jane Smith</span>
+</code></pre></div>
+<p>This removes all balanced bracketed segments; narrow the rule if brackets may contain meaningful name information.</p>
+<h3 id="phone-normalization-and-mrn-preservation">Phone normalization and MRN preservation<a class="headerlink" href="#phone-normalization-and-mrn-preservation" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">phone</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="s2">"(412) 555-1234"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%D"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span><span class="w"> </span><span class="c1">-- 4125551234</span>
+<a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">mrn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"0012345"</span>
+<a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="nb">assert</span><span class="p">(</span><span class="nv">mrn</span><span class="p">:</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^%d+$"</span><span class="p">),</span><span class="w"> </span><span class="s2">"Unexpected MRN format"</span><span class="p">)</span>
+<a id="__codelineno-19-4" name="__codelineno-19-4" href="#__codelineno-19-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">padded</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.rep</span><span class="p">(</span><span class="s2">"0"</span><span class="p">,</span><span class="w"> </span><span class="nb">math.max</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="o">#</span><span class="nv">mrn</span><span class="p">))</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">mrn</span>
+<a id="__codelineno-19-5" name="__codelineno-19-5" href="#__codelineno-19-5"></a><span class="c1">-- 0000012345</span>
+</code></pre></div>
+<p>Only enforce numeric MRNs or fixed widths if the source system requires them. Phone cleanup does not validate phone numbers or extensions.</p>
+<h3 id="http-status-filenames-and-s3-keys">HTTP status, filenames and S3 keys<a class="headerlink" href="#http-status-filenames-and-s3-keys" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">tonumber</span><span class="p">(</span><span class="nv">responseCode</span><span class="p">)</span>
+<a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="kd">local</span><span class="w"> </span><span class="nv">success</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">200</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">300</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nv">code</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span>
+<a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a>
+<a id="__codelineno-20-4" name="__codelineno-20-4" href="#__codelineno-20-4"></a><span class="kd">local</span><span class="w"> </span><span class="nv">fileName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"ORG-%s_%s_%s.csv"</span><span class="p">,</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">),</span><span class="w"> </span><span class="nv">reportType</span><span class="p">,</span><span class="w"> </span><span class="nb">os.date</span><span class="p">(</span><span class="s2">"%Y-%m-%d"</span><span class="p">))</span>
+<a id="__codelineno-20-5" name="__codelineno-20-5" href="#__codelineno-20-5"></a><span class="nb">assert</span><span class="p">(</span><span class="nv">orgId</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">)</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="s2">"Missing orgId"</span><span class="p">)</span>
+<a id="__codelineno-20-6" name="__codelineno-20-6" href="#__codelineno-20-6"></a><span class="nb">assert</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="p">)</span><span class="w"> </span><span class="o">~=</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w"> </span><span class="s2">"Missing dataSourceId"</span><span class="p">)</span>
+<a id="__codelineno-20-7" name="__codelineno-20-7" href="#__codelineno-20-7"></a><span class="kd">local</span><span class="w"> </span><span class="nv">s3Key</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"%s/%s/%s/%s"</span><span class="p">,</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">),</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="p">),</span><span class="w"> </span><span class="nb">os.date</span><span class="p">(</span><span class="s2">"%Y-%m-%d"</span><span class="p">),</span><span class="w"> </span><span class="nv">fileName</span><span class="p">)</span>
+</code></pre></div>
+<p>Validate identifiers and routing before building keys. Do not use a stringified nil as a tenant identifier.</p>
+<h3 id="logging">Logging<a class="headerlink" href="#logging" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kd">local</span><span class="w"> </span><span class="nv">logMsg</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"ORG=%s | DS=%s | STATUS=%s"</span><span class="p">,</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">orgId</span><span class="p">),</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">dataSourceId</span><span class="p">),</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">status</span><span class="p">))</span>
+<a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nv">iguana</span><span class="p">.</span><span class="nf">logInfo</span><span class="p">(</span><span class="nv">logMsg</span><span class="p">)</span><span class="w"> </span><span class="c1">-- Iguana-specific API</span>
+</code></pre></div>
+<p>Avoid logging patient identifiers, PHI, credentials or access tokens unless explicitly permitted by your security policy.</p>
+<h3 id="remove-utf-8-bom">Remove UTF-8 BOM<a class="headerlink" href="#remove-utf-8-bom" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"^</span><span class="se">\239\187\191</span><span class="s2">"</span><span class="p">,</span><span class="w"> </span><span class="s2">""</span><span class="p">)</span>
+</code></pre></div>
+<h3 id="escape-a-csv-field">Escape a CSV field<a class="headerlink" href="#escape-a-csv-field" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">csvEscape</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">   </span><span class="kd">local</span><span class="w"> </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nv">value</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">nil</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="s2">""</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="nb">tostring</span><span class="p">(</span><span class="nv">value</span><span class="p">)</span>
+<a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="w">   </span><span class="kr">if</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">find</span><span class="p">(</span><span class="s1">'[,"</span><span class="se">\r\n</span><span class="s1">]'</span><span class="p">)</span><span class="w"> </span><span class="kr">then</span>
+<a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">      </span><span class="nv">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">'"'</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="nv">s</span><span class="p">:</span><span class="nf">gsub</span><span class="p">(</span><span class="s1">'"'</span><span class="p">,</span><span class="w"> </span><span class="s1">'""'</span><span class="p">)</span><span class="w"> </span><span class="o">..</span><span class="w"> </span><span class="s1">'"'</span>
+<a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="w">   </span><span class="kr">end</span>
+<a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="nv">s</span>
+<a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="kr">end</span>
+</code></pre></div>
+<p>This escapes one comma-delimited field, not an entire CSV file. It does not mitigate spreadsheet formula injection.</p>
+<h3 id="url-encode-a-path-segment">URL encode a path segment<a class="headerlink" href="#url-encode-a-path-segment" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kd">local</span><span class="w"> </span><span class="kr">function</span><span class="w"> </span><span class="nf">encodeSegment</span><span class="p">(</span><span class="nv">s</span><span class="p">)</span>
+<a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">   </span><span class="kr">return</span><span class="w"> </span><span class="p">(</span><span class="nv">s</span><span class="p">:</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"([^A-Za-z0-9%-%._~])"</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="nv">c</span><span class="p">)</span>
+<a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="w">      </span><span class="kr">return</span><span class="w"> </span><span class="nb">string.format</span><span class="p">(</span><span class="s2">"%%%02X"</span><span class="p">,</span><span class="w"> </span><span class="nb">string.byte</span><span class="p">(</span><span class="nv">c</span><span class="p">))</span>
+<a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">   </span><span class="kr">end</span><span class="p">))</span>
+<a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="kr">end</span>
+<a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="kd">local</span><span class="w"> </span><span class="nv">folder</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">encodeSegment</span><span class="p">(</span><span class="s2">"HCC Report"</span><span class="p">)</span><span class="w"> </span><span class="c1">-- HCC%20Report</span>
+</code></pre></div>
+<p>Encode each raw segment separately, preserving path separators between segments. Avoid double encoding and check whether the HTTP/SFTP client already encodes URLs.</p>
+<h3 id="practice-exercises">Practice exercises<a class="headerlink" href="#practice-exercises" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Extract the numeric ID from <code>Patient/00123</code>.</li>
+<li>Validate the shape of <code>2026-12-02</code>.</li>
+<li>Extract the filename from <code>/data/reports/report.csv</code>.</li>
+<li>Replace consecutive whitespace with one space.</li>
+<li>Capture both fields from <code>ORG=1001</code>.</li>
+</ol>
+<p>Answers:</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="p">(</span><span class="s2">"Patient/00123"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^Patient/(%d+)$"</span><span class="p">)</span>
+<a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="p">(</span><span class="s2">"2026-12-02"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^%d%d%d%d%-%d%d%-%d%d$"</span><span class="p">)</span>
+<a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="p">(</span><span class="s2">"/data/reports/report.csv"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"([^/]+)$"</span><span class="p">)</span>
+<a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="p">(</span><span class="s2">"a   b"</span><span class="p">):</span><span class="nf">gsub</span><span class="p">(</span><span class="s2">"%s+"</span><span class="p">,</span><span class="w"> </span><span class="s2">" "</span><span class="p">)</span>
+<a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="p">(</span><span class="s2">"ORG=1001"</span><span class="p">):</span><span class="nf">match</span><span class="p">(</span><span class="s2">"^(%a+)=(%d+)$"</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="10-version-compatibility">10. Version compatibility<a class="headerlink" href="#10-version-compatibility" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>5.1</th>
+<th>5.2</th>
+<th>5.3+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core string functions</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>string.rep</code> separator</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>\xHH</code>, <code>\z</code> escapes</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>\u{...}</code> escape</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>utf8</code> library</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>string.pack/unpack</code></td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Integer subtype, <code>//</code></td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="nb">print</span><span class="p">(</span><span class="nb">_VERSION</span><span class="p">)</span>
+</code></pre></div>
+<p>Lua 5.3+ integer formatting requires a value representable as an integer; do not rely on implicit truncation. Use explicit rounding or truncation as required. Embedded runtimes may provide additional extensions.</p>
+<h2 id="11-best-practices-and-references">11. Best practices and references<a class="headerlink" href="#11-best-practices-and-references" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Use <code>string.format</code> for structured messages and filenames; <code>..</code> for simple concatenation; <code>table.concat</code> for dynamic lists.</li>
+<li>Validate required fields; do not silently default missing clinical or tenant identifiers.</li>
+<li>Use <code>find(..., 1, true)</code> for literal searches.</li>
+<li>Use anchors for full-string validation, and check for nil before using captures.</li>
+<li>Remember <code>gsub</code> returns two values.</li>
+<li>Use proper JSON, CSV, XML and SQL libraries rather than patterns to parse or construct complex formats.</li>
+<li>Keep byte-based operations away from Unicode-sensitive text unless explicitly intended.</li>
+<li>Test patterns against empty input, missing fields, malformed values and unexpected delimiters.</li>
+</ul>
+<p>Official references:</p>
+<ul>
+<li><a href="https://www.lua.org/manual/5.1/manual.html#5.4">Lua 5.1 string manipulation</a></li>
+<li><a href="https://www.lua.org/manual/5.4/manual.html#6.4">Lua 5.4 string manipulation</a></li>
+<li><a href="https://www.lua.org/manual/5.4/manual.html#6.4.1">Lua 5.4 patterns</a></li>
+</ul>
+<p><strong>Scope:</strong> Examples target standard Lua 5.1 unless otherwise marked. They have not been executed against your specific Iguana runtime. The guide is a practical reference, not a complete language specification.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.top", "navigation.sections", "search.highlight", "search.share", "content.code.copy", "content.code.annotate"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
